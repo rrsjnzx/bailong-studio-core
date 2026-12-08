@@ -1,0 +1,59 @@
+.scene-settings, .sources-skipped { border-block: 1px solid var(--line); padding: .65rem 0; }
+.scene-settings > summary, .sources-skipped > summary { color: var(--ink); cursor: pointer; font-weight: 600; }
+.scene-settings .form-grid { margin: .75rem 0 .2rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); }
+.source-manifest { margin: 0 0 1rem; }
+.source-manifest h3, .manuscript-review h3 { font-family: var(--serif); margin: .7rem 0; }
+.source-manifest p, .workflow-conflict q, .review-finding p { line-height: 1.7; }
+.source-receipt { padding: .6rem .1rem; border-bottom: 1px solid var(--line); }
+.source-receipt summary { cursor:pointer; overflow-wrap:anywhere; }
+.source-receipt small, .review-finding small { color:var(--muted); font-weight:400; margin-inline-start:.5rem; }
+.source-receipt code { overflow-wrap:anywhere; }
+.source-receipt p { margin:.35rem 0; }
+.workflow-conflict { border:1px solid var(--line); border-radius:.6rem; margin:.75rem 0; padding:.85rem; min-width:0; }
+.workflow-conflict label { display:flex; align-items:flex-start; gap:.55rem; margin:.55rem 0; }
+.workflow-conflict input { width:auto; }
+.workflow-conflict q { display:block; white-space:pre-wrap; overflow-wrap:anywhere; }
+.review-finding { border-top:1px solid var(--line); padding:.65rem 0; }
+.review-finding h4, .review-finding p, .review-finding blockquote { margin:.35rem 0; }
+.review-finding blockquote { border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; white-space:pre-wrap; }
+.review-excerpt { padding:.7rem; background:var(--accent-soft); white-space:pre-wrap; }
+.review-excerpt mark { background:var(--accent); color:white; }
+
+.writing-content .writing-head.chapter-toolbar {
+  align-items: center;
+  margin: 0 0 .75rem;
+  padding: .45rem 0 .85rem;
+  border-top: 0;
+}
+.writing-identity { min-width: 0; flex: 1 1 16rem; }
+.writing-location { font-size:.875rem; color:var(--muted); margin-bottom:.25rem; }
+.chapter-title-picker { position:relative; display:inline-flex; align-items:center; gap:.45rem; max-width:100%; padding:.15rem; border-radius:.35rem; }
+.chapter-title-picker > h1 { margin:0; font-size:clamp(1.45rem,2.5vw,2.2rem); }
+.chapter-title-picker > svg { color:var(--accent); }
+.chapter-title-picker:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.chapter-title-picker select { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.editor-foot #word-count { margin-inline-start:auto; font-variant-numeric:tabular-nums; }
+.editor-surface { position:relative; }
+.passage-measure { position:fixed; inset:0 auto auto 0; visibility:hidden; pointer-events:none; white-space:pre-wrap; border:0; margin:0; }
+.passage-marks { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.passage-marks span { position:absolute; background:color-mix(in srgb,var(--accent) 18%,transparent); border-bottom:2px solid var(--accent); }
+.editor-card .passage-tools.beside-passage {
+  position:fixed; z-index:2; width:max-content; max-width:min(var(--passage-width,100vw),calc(100vw - 12px)); align-items:center; gap:.1rem;
+  padding:.18rem; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:.55rem;
+  box-shadow:0 .25rem .9rem #33203c20;
+}
+.review-workspace { display:grid; gap:.6rem; min-width:0; }
+.review-passage-heading { display:flex; justify-content:space-between; align-items:center; gap:.4rem; }
+.review-passage-heading h3 { font-family:var(--serif); font-size:1.1rem; }
+.review-workspace [data-review-location] { font-size:.875rem; color:var(--muted); }
+.collaboration[data-has-review="true"] .review-workspace {
+  order:-1; border-bottom:1px solid var(--line); padding-bottom:.9rem; margin-bottom:.25rem;
+}
+.collaboration[data-has-review="true"] [data-key="replace"]:enabled { color:white; border-color:var(--accent); background:var(--accent); }
+#writing-panel:has(.collaboration[data-has-review="true"]) .collaboration-heading { display:none; }
+@media (max-width:720px) {
+  .writing-content .writing-head.chapter-toolbar { padding:.35rem 0; row-gap:.15rem; }
+  .writing-head .chapter-tools { margin-inline-start:auto; }
+  .chapter-title-picker select { min-height:40px; }
+  .editor-card .passage-tools .btn, .review-workspace .btn { min-height:42px; }
+}
